@@ -1,7 +1,33 @@
-Welcome to the AndroidCommonLib wiki!
+基本用法Wiki
 
+1.关于屏幕适配
 
-1.关于主题颜色设置
+屏幕适配到：480*800、720*1080、1080*1920（以此为基准1dp=3px）、1440*2560。各位在写布局的时候，需要检查是否cover住所有的屏幕。如出现屏幕问题，建议配套使用多个布局
+
+| 密度级别| 主流分辨率| dpi范围| dp/px|
+| :--- | :----: | ----: |----: |
+| ldpi| 240x320 | ~120 | 0.75|
+| mdpi| 320x480 | ~160| 1|
+| hdpi| 480x800 | ~240| 1.5|
+| xhdpi| 720x1280 | ~320| 2|
+| xxhdpi| 1080x1920 | ~480| 3|
+| xxxhdpi| 1440x2560 | ~640| 4|
+
+去除ldpi，以google规定的mdpi-160dpi为1:1的基准，则比例 –>  2 : 3 : 4 : 6 : 8（1 : 1.5 : 2 : 3 : 4）
+
+2.关于统一SDK版本：
+
+    buildToolsVersion = "27.0.3"
+
+    compileSdkVersion = 27
+
+    minSdkVersion = 15
+
+    targetSdkVersion = 22
+
+    supportLibraryVersion = "27.0.2"
+
+3.关于主题颜色设置
 
       开发者在布局中，无需关注主题颜色的设置。如需要设置某个控件的颜色，有两种方式
 
@@ -11,7 +37,7 @@ Welcome to the AndroidCommonLib wiki!
 
  
 
-2.关于横屏的问题
+4.关于横屏的问题
 
      横屏需要分别在activity的清单文件中配置，请加入如下代码：
 
@@ -21,7 +47,7 @@ Welcome to the AndroidCommonLib wiki!
 
  
 
-3.关于条目的style：
+5.关于条目的style：
 
     一个长条形条目，请使用统一的style：
 
@@ -37,13 +63,17 @@ Welcome to the AndroidCommonLib wiki!
 7.关于异常
 
       所有的捕获到的exception，一定要用统一的处理方式
-      AppExceptionHandler.doHandle(e, "xxx发生的异常");   或者    AppExceptionHandler.doHandle(e);
+      AppExceptionHandler.doHandle(e, "xxx发生的异常");或者AppExceptionHandler.doHandle(e);
       不要用e.printStackTrace();
  
 
 8.关于主题
 
-        在Library中创建了两套基本主题，一套是基本的带appbar的主题（BaseAppTheme），另一套是沉浸式状态栏的主题（BaseAppThemeTranslucentBars）。
+        在Library中创建了两套基本主题：
+
+        1.一套是基本的带appbar的主题（BaseAppTheme）
+
+        2.另一套是沉浸式状态栏的主题（BaseAppThemeTranslucentBars）。
 
         建议所有页面主题采用这两套主题。
 
@@ -60,8 +90,6 @@ Welcome to the AndroidCommonLib wiki!
           1.在布局中include一个默认的ToolBar： <include layout="@layout/base_layout_toolbar_default" />
 
           2.在代码中初始化ToolBar：
-
-       
 
                  Toolbar toolbar = findViewById(R.id.toolbar);
                  setSupportActionBar(toolbar);
@@ -119,13 +147,13 @@ Welcome to the AndroidCommonLib wiki!
 
    2>启动一个具有NA-WEB协议的WebView（重要！！）
 
-      3.1-->在onCreate方法里注册RxBus：
+      2.1-->在onCreate方法里注册RxBus：
 
       BusHelper.get().register(this);
-      3.2–>在onDestroy方法里取消注册RxBus（防止内存泄漏）：
+      2.2–>在onDestroy方法里取消注册RxBus（防止内存泄漏）：
 
       BusHelper.get().unregister(this);
-      3.3-->启动具有NA-WEB协议的WebView
+      2.3-->启动具有NA-WEB协议的WebView
 
         new WebViewLauncher.Builder(MainActivity.this)
 
@@ -139,7 +167,7 @@ Welcome to the AndroidCommonLib wiki!
 
      
 
-     3.4-->订阅WebView的回传消息
+      2.4-->订阅WebView的回传消息
 
       @Subscribe(thread = EventThread.MAIN_THREAD, tags = {@Tag(value = BusConstants.BUS_EVENT_NA_WEB_PARAMS)})
 
@@ -155,15 +183,15 @@ Welcome to the AndroidCommonLib wiki!
 
  
 
-    4>对外提供了一个公用的静态方法：
+   4>对外提供了一个公用的静态方法：
 
      WebViewHelper.ExitWebView();//退出WebView，可以在适当的时候调用。
 
-    5>注意：
+   5>注意：
 
      WebView默认采用H5内部title标签里的内容作为title，如果需要写死title，请调用方法 .setTitle("Title")；或者通过intent方式传递.putExtra(WebViewConfig.KEY_TITLE, "自定义的Title")
 
-    6>提供了post请求的方式。
+   6>提供了post请求的方式。
 
     只需要额外传递以一个postData的参数即可：
 
@@ -173,7 +201,7 @@ Welcome to the AndroidCommonLib wiki!
 
  
 
-     7>高级功能：
+   7>高级功能：
 
      如果现有的WebView页面功能无法满足你的需求，比如说，你需要自定义TitleBar，需要对WebView内部有一些特殊的处理。本库开放了自定义的方式。
 
@@ -230,9 +258,9 @@ Welcome to the AndroidCommonLib wiki!
 
              或者：Serializable serializable = this.getArguments().getSerializable(WebViewConfig.KEY_EXTRA_DATA);
 
-    8>如果不想重写AgentWebFragment而需要更改WebView的主题，则可以通过setTheme传入一个主题即可。
+   8>如果不想重写AgentWebFragment而需要更改WebView的主题，则可以通过setTheme传入一个主题即可。
 
-    9>如果需要设置TitleBar字体颜色和图标颜色为白色，请通过设置.setBarLightMode(true)即可。
+   9>如果需要设置TitleBar字体颜色和图标颜色为白色，请通过设置.setBarLightMode(true)即可。
 
 
  
