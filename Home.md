@@ -129,7 +129,7 @@
 
 
  
-20.启动WebView：
+13.启动WebView：
 
    1>启动一个简单的WebView，没有任何协议。
 
@@ -265,7 +265,7 @@
 
  
 
-23.隐私数据保护处理
+14.隐私数据保护处理
 
 对于一些敏感的、隐私数据的存取，请用如下方式：
 
@@ -274,7 +274,7 @@
 注意：数据大小不可超过250字节，在使用时，请确认数据大小后在使用。否则会报错，请格外注意。
 
 
-24.新增XButton
+15.新增XButton
 属性介绍：
 
 | Attribute| default value| xml | java |
@@ -349,7 +349,7 @@ unable颜色用：R.color.colorButtonUnable
 
  
 
-24.新增自定义控件XToast和Xtip，根据情况使用。
+16.新增自定义控件XToast和Xtip，根据情况使用。
 
    XToast：自定义的Toast（单纯的toast）
 
@@ -363,13 +363,14 @@ unable颜色用：R.color.colorButtonUnable
 
   
 
-25.新增自定义控件XLoadingView
+17.新增自定义控件XLoadingView
 
    这是一个loading控件。具备两个属性：
 
    <attr name="loading_view_size" format="dimension" />更改loading大小
    <attr name="android:color" />更改颜色（默认是白色的）
-26.Loading的展现与关闭
+
+18.Loading的展现与关闭
 
    打开loading
 
@@ -382,37 +383,34 @@ unable颜色用：R.color.colorButtonUnable
 
  
 
- 27.为了适配当前流行的全面屏手机（18:9）（如果你的targetSDK<=22）
+19.为了适配当前流行的全面屏手机（18:9）（如果你的targetSDK<=22）
 
-      请在 AndroidManifest.xml中添加如下配置：
+     请在 AndroidManifest.xml中添加如下配置：
 
      <meta-data
      android:name="android.max_aspect"
      android:value="2.1" />
  
 
- 28.如果需要更改TopBar（ToolBar）颜色：
+20.如果需要更改TopBar（ToolBar）颜色：
 
      在主题中覆盖如下属性
 
      <item name="colorUITopBarBg" >#xxxxxx</item>
   
- 29.如果需要更改StatusBar（状态栏）颜色：
+21.如果需要更改StatusBar（状态栏）颜色：
 
      在主题中覆盖如下属性
 
      <item name="colorUIStatusBarBg" >#xxxxxx</item>
 
-  29.设置状态栏字体颜色
+22.设置状态栏字体颜色
 
-  设置深色：StatusBarUtils.setStatusBarLightMode(this);
+     设置深色：StatusBarUtils.setStatusBarLightMode(this);
 
  
 
-
-
-
-34.MD5工具类
+23.MD5工具类
  * @param filePath 指定文件路径
  * @param targetMd5 目标md5
    1.MD5Utils.checkFileMatchMD5(String filePath, String targetMd5);//校验文件的MD5是否匹配。
@@ -423,7 +421,7 @@ unable颜色用：R.color.colorButtonUnable
    2.MD5Utils.getFileMD5Sum(String filePath) ;//获取文件的MD5值
 
 
-38.关于文件路径。
+24.关于文件路径。
 
    项目的文件存放路径请统一规范。
 
