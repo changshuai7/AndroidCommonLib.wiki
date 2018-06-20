@@ -125,6 +125,8 @@
 
 ### 12.关于dialog，采用新版，
 
+     采用开源项目material-dialogs
+
      项目地址：https://github.com/afollestad/material-dialogs
 
 
