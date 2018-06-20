@@ -331,6 +331,7 @@ unable颜色用：R.color.colorButtonUnable
 
 
 例子2：空心按钮示例：
+
     <com.shuai.android.common_lib.library_common.widget.XButton
     android:id="@+id/state_button1"
     android:layout_width="match_parent"
