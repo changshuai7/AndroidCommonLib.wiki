@@ -1,6 +1,6 @@
 基本用法Wiki
 
-1.关于屏幕适配
+### 1.关于屏幕适配 
 
 屏幕适配到：480*800、720*1080、1080*1920（以此为基准1dp=3px）、1440*2560。各位在写布局的时候，需要检查是否cover住所有的屏幕。如出现屏幕问题，建议配套使用多个布局
 
@@ -15,7 +15,7 @@
 
 去除ldpi，以google规定的mdpi-160dpi为1:1的基准，则比例 –>  2 : 3 : 4 : 6 : 8（1 : 1.5 : 2 : 3 : 4）
 
-2.关于统一SDK版本：
+### 2.关于统一SDK版本：
 
     buildToolsVersion = "27.0.3"
 
@@ -27,7 +27,7 @@
 
     supportLibraryVersion = "27.0.2"
 
-3.关于主题颜色设置
+### 3.关于主题颜色设置
 
       开发者在布局中，无需关注主题颜色的设置。如需要设置某个控件的颜色，有两种方式
 
@@ -37,7 +37,7 @@
 
  
 
-4.关于横屏的问题
+### 4.关于横屏的问题
 
      横屏需要分别在activity的清单文件中配置，请加入如下代码：
 
@@ -47,27 +47,27 @@
 
  
 
-5.关于条目的style：
+### 5.关于条目的style：
 
     一个长条形条目，请使用统一的style：
 
     @style/BaseLongItemDefault
  
 
-6.关于Edittext
+### 6.关于Edittext
 
       请用XEditText ，此控件可以灵活实现清除、密码可见与否的功能。详情见自定义attr的属性
 
  
 
-7.关于异常
+### 7.关于异常
 
       所有的捕获到的exception，一定要用统一的处理方式
       AppExceptionHandler.doHandle(e, "xxx发生的异常");或者AppExceptionHandler.doHandle(e);
       不要用e.printStackTrace();
  
 
-8.关于主题
+### 8.关于主题
 
         在Library中创建了两套基本主题：
 
@@ -83,7 +83,7 @@
 
  
 
-9.新的Activity加入Bar
+### 9.新的Activity加入Bar
 
    步骤：
 
@@ -107,7 +107,7 @@
 
  
 
-10.关于TextView的颜色和字号
+### 10.关于TextView的颜色和字号
 
         一般情况下，不需要手动设置TextView的字号、颜色。主题内部已经做了颜色处理。除非有特殊需求需要修改颜色和字号。
 
@@ -116,20 +116,20 @@
 
  
 
-11.底部弹框选择器
+### 11.底部弹框选择器
 
       采用开源项目PickerView 
 
       项目地址：https://github.com/Bigkoo/Android-PickerView
  
 
-12.关于dialog，采用新版，
+### 12.关于dialog，采用新版，
 
      项目地址：https://github.com/afollestad/material-dialogs
 
 
  
-13.启动WebView：
+### 13.启动WebView：
 
    1>启动一个简单的WebView，没有任何协议。
 
@@ -265,7 +265,7 @@
 
  
 
-14.隐私数据保护处理
+### 14.隐私数据保护处理
 
 对于一些敏感的、隐私数据的存取，请用如下方式：
 
@@ -274,7 +274,7 @@
 注意：数据大小不可超过250字节，在使用时，请确认数据大小后在使用。否则会报错，请格外注意。
 
 
-15.新增XButton
+### 15.新增XButton
 属性介绍：
 
 | Attribute| default value| xml | java |
@@ -349,7 +349,7 @@ unable颜色用：R.color.colorButtonUnable
 
  
 
-16.新增自定义控件XToast和Xtip，根据情况使用。
+### 16.新增自定义控件XToast和Xtip，根据情况使用。
 
    XToast：自定义的Toast（单纯的toast）
 
@@ -363,14 +363,14 @@ unable颜色用：R.color.colorButtonUnable
 
   
 
-17.新增自定义控件XLoadingView
+### 17.新增自定义控件XLoadingView
 
    这是一个loading控件。具备两个属性：
 
    <attr name="loading_view_size" format="dimension" />更改loading大小
    <attr name="android:color" />更改颜色（默认是白色的）
 
-18.Loading的展现与关闭
+### 18.Loading的展现与关闭
 
    打开loading
 
@@ -383,7 +383,7 @@ unable颜色用：R.color.colorButtonUnable
 
  
 
-19.为了适配当前流行的全面屏手机（18:9）（如果你的targetSDK<=22）
+### 19.为了适配当前流行的全面屏手机（18:9）（如果你的targetSDK<=22）
 
      请在 AndroidManifest.xml中添加如下配置：
 
@@ -392,36 +392,36 @@ unable颜色用：R.color.colorButtonUnable
      android:value="2.1" />
  
 
-20.如果需要更改TopBar（ToolBar）颜色：
+### 20.如果需要更改TopBar（ToolBar）颜色：
 
      在主题中覆盖如下属性
 
      <item name="colorUITopBarBg" >#xxxxxx</item>
   
-21.如果需要更改StatusBar（状态栏）颜色：
+### 21.如果需要更改StatusBar（状态栏）颜色：
 
      在主题中覆盖如下属性
 
      <item name="colorUIStatusBarBg" >#xxxxxx</item>
 
-22.设置状态栏字体颜色
+### 22.设置状态栏字体颜色
 
      设置深色：StatusBarUtils.setStatusBarLightMode(this);
 
  
 
-23.MD5工具类
+### 23.MD5工具类
  * @param filePath 指定文件路径
  * @param targetMd5 目标md5
-   1.MD5Utils.checkFileMatchMD5(String filePath, String targetMd5);//校验文件的MD5是否匹配。
+   1.MD5Utils.checkFileMatchMD5(String filePath, String targetMd5);//校验文件的MD5是否匹配
+ 。
 
- 
 
  * @param filePath 指定文件路径
    2.MD5Utils.getFileMD5Sum(String filePath) ;//获取文件的MD5值
 
 
-24.关于文件路径。
+### 24.关于文件路径。
 
    项目的文件存放路径请统一规范。
 
