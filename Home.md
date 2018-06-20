@@ -165,7 +165,7 @@
 
              .build()
 
-             .goNaWeb(HydBusConstants.NA_WEB_INTERRUPT_URL);
+             .goNaWeb("拦截关键字");
 
      
 
@@ -191,7 +191,7 @@
 
    5>注意：
 
-     WebView默认采用H5内部title标签里的内容作为title，如果需要写死title，请调用方法 .setTitle("Title")；或者通过intent方式传递.putExtra(WebViewConfig.KEY_TITLE, "自定义的Title")
+     WebView默认采用H5内部title标签里的内容作为title，如果需要写死title，请调用方法 .setTitle("Title")；
 
    6>提供了post请求的方式。
 
@@ -199,7 +199,6 @@
 
     采用build模式直接.setPostData(....);
 
-    或者使用intent直接.putExtra(WebViewConfig.KEY_POST_DATA,"xxxx")。
 
  
 
