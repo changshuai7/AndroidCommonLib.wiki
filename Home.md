@@ -283,54 +283,41 @@ unable颜色用：R.color.colorButtonUnable
 
 例子1：默认的按钮示例：
 
- 
-<com.hengchang.common_lib.library_common.widget.XButton
- 
- android:id="@+id/state_button"
- android:layout_width="match_parent"
- android:layout_height="44dp"
- android:layout_gravity="center_horizontal"
- android:layout_margin="10dp"
- android:padding="10dp"
- android:text="我是一个按钮"
- android:textColor="@color/colorWhite"
- android:textSize="18sp"
- app:radius="5dp"
- app:normalBackgroundColor="?attr/colorPrimary"
- app:pressedBackgroundColor="?attr/colorPrimaryDark"
- app:unableBackgroundColor="@color/colorButtonUnable"
- />
+    <com.shuai.android.common_lib.library_common.widget.XButton
+    android:id="@+id/state_button"
+    android:layout_width="match_parent"
+    android:layout_height="44dp"
+    android:layout_gravity="center_horizontal"
+    android:layout_margin="10dp"
+    android:padding="10dp"
+    android:text="我是一个按钮"
+    android:textColor="@color/colorWhite"
+    android:textSize="18sp"
+    app:radius="5dp"
+    app:normalBackgroundColor="?attr/colorPrimary"
+    app:pressedBackgroundColor="?attr/colorPrimaryDark"
+    app:unableBackgroundColor="@color/colorButtonUnable"
+    />
 
-
- 
-
- 
-
- 
 
 例子2：空心按钮示例：
-
- 
-<com.hengchang.common_lib.library_common.widget.XButton
- 
- android:id="@+id/state_button1"
- android:layout_width="match_parent"
- android:layout_height="44dp"
- android:layout_gravity="center_horizontal"
- android:layout_margin="10dp"
- android:padding="10dp"
- android:text="我是一个按钮"
- android:textColor="?attr/colorPrimary"
- android:textSize="18sp"
- app:radius="5dp"
- app:normalStrokeWidth="1dp"
- app:normalStrokeColor="?attr/colorPrimary"
- app:pressedStrokeWidth="1dp"
- app:pressedStrokeColor="?attr/colorPrimaryDark"
- app:unableBackgroundColor="@color/colorButtonUnable"
-
- />
-
+    <com.shuai.android.common_lib.library_common.widget.XButton
+    android:id="@+id/state_button1"
+    android:layout_width="match_parent"
+    android:layout_height="44dp"
+    android:layout_gravity="center_horizontal"
+    android:layout_margin="10dp"
+    android:padding="10dp"
+    android:text="我是一个按钮"
+    android:textColor="?attr/colorPrimary"
+    android:textSize="18sp"
+    app:radius="5dp"
+    app:normalStrokeWidth="1dp"
+    app:normalStrokeColor="?attr/colorPrimary"
+    app:pressedStrokeWidth="1dp"
+    app:pressedStrokeColor="?attr/colorPrimaryDark"
+    app:unableBackgroundColor="@color/colorButtonUnable"
+    />
 
  
 
@@ -396,53 +383,7 @@ unable颜色用：R.color.colorButtonUnable
 
 
 
-33.关于版本升级
 
-恒易贷情况下：
-
-1.请求版本头信息：
-HttpHeaders headers = new HttpHeaders();
-headers.put(HCNetHelper.KEY_HEADERS, HCNetHelper.getHCCommonHeadersJson(MainActivity.this));
-2.请求版本参数信息：
-HttpParams params = new HttpParams();
-params.put(HCNetHelper.KEY_JSONPARAMS,
-        new HCNetHelper()
-                .setParams("phoneSysType", "1")//传入参数
- .setParams("versionName", "1.1")//传入参数
- .setParams("userId", AppAccount.getInstance().getUserid())//传入参数
- .setCommonParams(HCNetHelper.getHCCommonParamsMap(MainActivity.this))//传入公参
- .build()
-                .getJsonParams());
-3.执行版本升级：
-
-final VersionFacade<NetResponseEntity<T>> versionFacade = new DownVersionFacade<NetResponseEntity<T>>();
-versionFacade.setRequestUrl(AppServer.getInstance().getMainServerUrl("/hyd/services/hydBusiness/versionUpdate"))
-        .setHeaders(headers)
-        .setParams(params).setCallback(new AppJsonCallback<NetResponseEntity<T>>(MainActivity.this) {
-    @Override
- public void onSuccess(Response<NetResponseEntity<T>> response) {
-        super.onSuccess(response);
-        T test = response.body().getData();
-        if (test.getIsUpgrade().equals("1")) {
-            UIData uiData = UIData.create();
-            uiData.setContent(test.getGradeDescription());
-            uiData.setDownloadUrl(test.getGradeUrl());
-            uiData.setTitle(test.getVersionName());
-            uiData.setContext(MainActivity.this);
-            if (test.getIsCompulsoryUpgrade().equals("0")) {
-                versionFacade.setForceRedownload(false);
-            } else if (test.getIsCompulsoryUpgrade().equals("1")) {
-                versionFacade.setForceRedownload(true);
-            }
-            try {
-                versionFacade.handlerUIData(uiData);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-    }
-}).excute(Activity.this);
- 
 34.MD5工具类
  * @param filePath 指定文件路径
  * @param targetMd5 目标md5
@@ -472,5 +413,5 @@ versionFacade.setRequestUrl(AppServer.getInstance().getMainServerUrl("/hyd/servi
 
    getDownloadPath();–>获取下载路径。目录位于：SDCard/HengYiDai/download
 
- 
+ 关于版本升级---//todo 
 
