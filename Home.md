@@ -15,7 +15,7 @@
 
 去除ldpi，以google规定的mdpi-160dpi为1:1的基准，则比例 –>  2 : 3 : 4 : 6 : 8（1 : 1.5 : 2 : 3 : 4）
 
-### 2.关于统一SDK版本：
+### 2.（建议）统一SDK版本：
 
     buildToolsVersion = "27.0.3"
 
@@ -23,7 +23,7 @@
 
     minSdkVersion = 15
 
-    targetSdkVersion = 22
+    targetSdkVersion = 25
 
     supportLibraryVersion = "27.0.2"
 
@@ -369,8 +369,9 @@ unable颜色用：R.color.colorButtonUnable
 
    这是一个loading控件。具备两个属性：
 
-   <attr name="loading_view_size" format="dimension" />更改loading大小
-   <attr name="android:color" />更改颜色（默认是白色的）
+   `<attr name="loading_view_size" format="dimension" />更改loading大小`
+
+   `<attr name="android:color" />更改颜色（默认是白色的）`
 
 ### 18.Loading的展现与关闭
 
