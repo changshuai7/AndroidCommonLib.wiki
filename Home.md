@@ -431,15 +431,28 @@ unable颜色用：R.color.colorButtonUnable
 
    API：
 
-   getBastPath();-->获取基本路径。目录位于：SDCard/HengYiDai/
+   getBastPath();-->获取基本路径。目录位于：SDCard/MyApp/
 
-   getLogPath();--->获取日志路径。目录位于：SDCard/HengYiDai/log
+   getLogPath();--->获取日志路径。目录位于：SDCard/MyApp/log
 
-   getDetailLogPath();-->获取详细日志路径。目录位于：SDCard/HengYiDai/log/detail
+   getDetailLogPath();-->获取详细日志路径。目录位于：SDCard/MyApp/log/detail
 
-   getImagePath();-->获取图片存放路径。目录位于：SDCard/HengYiDai/image
+   getImagePath();-->获取图片存放路径。目录位于：SDCard/MyApp/image
 
-   getDownloadPath();–>获取下载路径。目录位于：SDCard/HengYiDai/download
+   getDownloadPath();–>获取下载路径。目录位于：SDCard/MyApp/download
+
+   路径需要在Application的onCreate的方法之前做初始化
+    /**
+     * 设定文件存放路径
+     */
+    private void initPath() {
+
+        StoragePathConfig.AppBathPath = Environment.getExternalStorageState().equals(Environment
+                .MEDIA_MOUNTED) ?
+                Environment.getExternalStorageDirectory().toString() + File.separator + "HengYiDai"
+                :
+                Environment.getDataDirectory().getPath() + File.separator + "HengYiDai";
+    }
 
  关于版本升级---//todo 
 
